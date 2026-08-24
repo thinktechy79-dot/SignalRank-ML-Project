@@ -1,0 +1,41 @@
+1. Case-study framing
+
+This work addresses a content prioritization problem inspired by search performance data. The goal is to identify which pages should be improved, monitored, or left unchanged based on observable engagement and ranking signals.
+
+Using 30,000 content records, the analysis models low CTR behavior while ensuring no leakage from direct performance outcomes such as CTR and trend variables.
+
+The system is designed as a decision-support tool that translates raw search signals into ranked content actions that can guide editorial or SEO review workflows.
+
+2. 5-minute demo outline
+Question
+
+How can we identify and prioritize content pages that are underperforming using only observable ranking and engagement signals?
+
+Method
+
+A simple decision model was built using avg_position and engagement_rate to predict low CTR behavior. The dataset was split using both random and grouped-by-client validation to ensure robustness and reduce bias.
+
+One chart
+
+Comparison of validation accuracy between random split and grouped split.
+
+Result (honest)
+
+The model showed similar observed accuracy under both validation methods, indicating stable performance rather than a clear improvement from grouping.
+
+Recommendation
+
+Pages flagged as high score should be reviewed first for CTR optimization, while low-risk pages should be monitored rather than modified.
+
+3. Shareable cuts
+A) Social post (methodology-focused)
+
+I built a content intelligence system using 30,000 search performance records to turn raw engagement signals into ranked content actions. The model uses only behavioral signals like average position and engagement rate to predict low CTR pages, while carefully avoiding leakage from direct performance metrics.
+
+I validated it using both random and grouped-by-client splits to test stability, and the results showed consistent behavior across both setups.
+
+The final output is a decision-support playbook that prioritizes content optimization opportunities in a structured and explainable way.
+
+B) Employer-facing summary (3 sentences)
+
+I built a machine learning system that analyzes 30,000 content performance records to prioritize pages for optimization. The model identifies underperforming content using engagement and ranking signals while avoiding data leakage and validating across random and grouped splits. It produces a ranked action playbook that supports editorial decision-making rather than fully automated execution.
