@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SignalRank — Content Intelligence Research System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Inter;
+background: radial-gradient(circle at top, #0b1220, #05070d);
+color:#e5e7eb;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px 50px;
+background: rgba(10,15,25,0.6);
+backdrop-filter: blur(10px);
+border-bottom:1px solid rgba(255,255,255,0.05);
+position:sticky;
+top:0;
+}
+
+.logo{
+color:#60a5fa;
+font-weight:700;
+}
+
+nav a{
+color:#94a3b8;
+margin-left:20px;
+text-decoration:none;
+font-size:13px;
+}
+
+.hero{
+text-align:center;
+padding:90px 20px 50px;
+}
+
+.hero h1{
+font-size:50px;
+background: linear-gradient(90deg,#60a5fa,#a78bfa,#22d3ee);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+max-width:800px;
+margin:auto;
+color:#94a3b8;
+line-height:1.7;
+}
+
+.section{
+max-width:1000px;
+margin:auto;
+padding:50px 20px;
+}
+
+.card{
+background: rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.06);
+padding:22px;
+border-radius:14px;
+margin-top:18px;
+}
+
+h2{
+font-size:12px;
+letter-spacing:2px;
+color:#60a5fa;
+}
+
+p{
+color:#cbd5e1;
+line-height:1.7;
+font-size:14px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:14px;
+margin-top:10px;
+}
+
+.box{
+background:rgba(96,165,250,0.05);
+border:1px solid rgba(96,165,250,0.15);
+padding:15px;
+border-radius:12px;
+}
+
+footer{
+text-align:center;
+padding:50px;
+color:#64748b;
+font-size:13px;
+}
+
+a{color:#60a5fa;text-decoration:none;}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">SignalRank</div>
+<div>
+<a href="#data">Data</a>
+<a href="#method">Method</a>
+<a href="#results">Results</a>
+<a href="#limits">Limits</a>
+</div>
+</nav>
+
+<div class="hero">
+<h1>Content Intelligence for Search Systems</h1>
+<p>
+A decision-support system that transforms 30,000+ search performance records into ranked content actions using leakage-safe features, grouped validation, and interpretable scoring.
+</p>
+</div>
+
+<div class="section" id="data">
+
+<div class="card">
+<h2>DATA</h2>
+<p>
+Dataset contains 30,000 rows and 44 features including CTR, average position, engagement rate, trend signals, and content metadata.
+</p>
+<p>
+Missing values: trend_pct (~11.29%) handled during preprocessing.
+No external data sources were added.
+</p>
+</div>
+
+</div>
+
+<div class="section" id="method">
+
+<div class="card">
+<h2>METHODOLOGY</h2>
+
+<p>
+Target definition:
+CTR < 0.30 (binary classification problem)
+</p>
+
+<p>
+Features used:
+avg_position, engagement_rate
+</p>
+
+<p>
+Leakage control:
+Removed CTR, trend_pct, and trend_direction from model inputs.
+</p>
+
+<p>
+Validation design:
+- Random split (baseline comparison)
+- Grouped split by client_id (robustness check)
+</p>
+
+<div class="box">
+Random Accuracy: 0.774  
+Grouped Accuracy: 0.784  
+→ Similar observed performance under both validation designs
+</div>
+
+</div>
+
+</div>
+
+<div class="section" id="results">
+
+<div class="card">
+<h2>RESULTS</h2>
+
+<p>
+The decision tree model shows stable behavior across validation strategies.
+No strong evidence of overfitting was observed under grouped split.
+</p>
+
+<a href="top_20_action_playbook.csv" download>
+Download Ranked Action Queue
+</a>
+
+</div>
+
+</div>
+
+<div class="section" id="limits">
+
+<div class="card">
+<h2>LIMITATIONS</h2>
+
+<p>
+This system does not measure content quality or user intent directly.
+It only uses historical performance signals.
+</p>
+
+<p>
+Outputs should be treated as decision-support, not automation.
+Human review is required before execution.
+</p>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<div class="card">
+<h2>RANKED RECOMMENDATIONS</h2>
+
+<div class="grid">
+<div class="box">Optimize CTR → Low CTR + strong ranking position</div>
+<div class="box">Content Improvement → Low engagement pages</div>
+<div class="box">Monitor → Stable low-risk pages</div>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+Built by AC (Anthony Charbel Rouhana Younes) — MIS, Lebanese Intern<br>
+LinkedIn: <a href="https://www.linkedin.com/in/anthonycharbelrouhanayounes">Profile</a><br><br>
+
+Built on FlyRank dataset · <a href="https://flyrank.ai">FlyRank</a>
+</footer>
+
+</body>
+</html>
